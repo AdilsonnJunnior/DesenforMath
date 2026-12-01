@@ -10,15 +10,11 @@ O projeto integra tecnologia e educação ao conectar a teoria matemática à vi
 
 
 
-🚧 Status: O DesenforMath está atualmente em fase de desenvolvimento e testes. Algumas funcionalidades ainda estão sendo aprimoradas e podem sofrer alterações.
-
-
-
 ## ✨ Principais Funcionalidades
 
 * **Visualização 3D Interativa:** Rotacione e examine os sólidos geométricos de diferentes ângulos.
 * **Planificação de Figuras:** Compreenda a estrutura desdobrada de cada sólido.
-* **Cálculos Dinâmicos:** Insira medidas e visualize instantaneamente as fórmulas, áreas e volumes.
+* **Cálculos Dinâmicos:** Insira medidas e visualize instantaneamente as fórmulas de áreas e volumes.
 * **Interface Moderna:** Design limpo e focado na experiência de aprendizado.
 
 
