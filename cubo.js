@@ -16,6 +16,7 @@ class Cubo {
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total do Cubo:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>l</strong> = aresta (o tamanho do lado do cubo)<br>
             • <strong>6</strong> = quantidade de faces do cubo<br>
@@ -33,6 +34,7 @@ class Cubo {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>l</strong> = aresta do cubo<br>
             • <strong>l³</strong> = comprimento × largura × altura<br><br>

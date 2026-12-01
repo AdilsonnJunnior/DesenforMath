@@ -215,10 +215,14 @@ class Planificador2D {
     const areaX = p.width * 0.4;
     const areaLargura = p.width * 0.6;
     const centroX = areaX + areaLargura / 2;
-    const centroY = p.height * 0.55;
+    const centroY = p.height * 0.5;
     const raioBase = ladoBase / (2 * Math.sin(Math.PI / lados));
 
-    const escala = Math.min((areaLargura * 0.3) / (raioBase * 2), (p.height * 0.3) / (raioBase * 2));
+    const raioMaximoPlanificado = Math.max(raioBase, apotemaBase + apotemaLateral);
+    const escala = Math.min(
+        (areaLargura * 0.85) / (raioMaximoPlanificado * 2),
+        (p.height * 0.85) / (raioMaximoPlanificado * 2)
+    );
     const raio = raioBase * escala;
     const apotema = apotemaLateral * escala;
     const base = [];
@@ -367,18 +371,30 @@ class Planificador2D {
             this.desenharAresta(x + largura, y + hb, x + largura, y + hb + h, 'dobra');
 
 
-        } else if (tipo === 'cone') {
+        } else if (tipo === 'esfera') {
+    p.background(238);
+
+    p.fill(50);
+    p.noStroke();
+    p.textAlign(p.CENTER, p.CENTER);
+    p.textSize(20);
+
+    p.text(
+        'A esfera não possui uma planificação exata,\n' +
+        'pois sua superfície é curva em todas as direções.',
+        p.width / 2,
+        p.height / 2
+    );
+} else if (tipo === 'cone') {
             const raio = forma.raio;
             const altura = forma.altura;
-            const geratriz = forma.geratriz;
+            const geratriz = Math.sqrt(raio ** 2 + altura ** 2);
 
             const area3D = p.width * 0.4;
             const centro3DX = area3D / 2;
             const centro3DY = p.height / 2;
-            const escala3D = Math.min((area3D * 0.3) / (raio * 2), (p.height * 0.3) / (altura + raio * 2));
-            
-            const raio3D = raio * escala3D;
-            const altura3D = altura * escala3D;
+            const raio3D = Math.min(area3D * 0.3, p.height * 0.3);
+            const altura3D = Math.min(p.height * 0.3, raio3D * 1.6);
             const vertice3D = { x: centro3DX, y: centro3DY - altura3D };
             const centroBase3D = { x: centro3DX, y: centro3DY };
 
@@ -413,11 +429,9 @@ class Planificador2D {
             const centroX = areaX + areaLargura / 2;
             const anguloSetor = (2 * Math.PI * raio) / geratriz;
             const larguraSetor = 2 * geratriz * Math.sin(anguloSetor / 2);
-            //const escala = Math.min((areaLargura * 0.3) / Math.max(larguraSetor, 2 * raio), (p.height * 0.3) / (geratriz + 2 * raio));
             const escala = Math.min((areaLargura * 0.4) / Math.max(larguraSetor, 2 * raio), (p.height * 0.4) / (geratriz + 2 * raio));
             const g = geratriz * escala;
             const r = raio * escala;
-            //const centroY = (p.height - (g + 2 * r)) / 2;
             const centroY = p.height * 0.55 - (g + 2 * r) / 2;
             const inicio = Math.PI / 2 - anguloSetor / 2;
             const fim = Math.PI / 2 + anguloSetor / 2;

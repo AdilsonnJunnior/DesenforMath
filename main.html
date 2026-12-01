@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DesenforMath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+
+
+</head>
+
+<body>
+
+    <header>
+        <button id="botao">Voltar para Pagina Inicial</button>
+        <h1>DesenforMath</h1>
+        <div id="separacao2"></div>
+    </header>
+
+    <main class="ds-container">
+
+        <section id="canvas-3d">
+            <h2 id="titulo-3d"></h2>
+        </section>
+
+        <section id="canvas-2d">
+            <h2 id="titulo-2d"></h2>
+        </section>
+
+        <section class="ds-col-controles">
+
+            <label for="forma-selector">Escolha a forma:</label>
+
+            <select id="forma-selector">
+                <option value="cilindro">Cilindro</option>
+                <option value="cone">Cone</option>
+                <option value="cubo">Cubo</option>
+                <option value="esfera">Esfera</option>
+                <option value="paralelepipedo">Paralelepípedo</option>
+                <option value="piramide">Pirâmide</option>
+                <option value="prisma">Prisma</option>
+            </select>
+
+            <div id="inputs-dinamicos"></div>
+
+            <div class="legenda">
+                <p><strong>Legenda</strong></p>
+
+                <p><span class="linha-legenda vermelha"></span>Arestas da base</p>
+
+                <p><span class="linha-legenda azul"></span>Arestas laterais</p>
+
+                <p><span class="linha-legenda verde"></span>Raio, Geratriz ou Apótema</p>
+
+                <p><span class="linha-legenda preta"></span>Altura</p>
+            </div>
+
+        </section>
+
+        <section id="calculo-volume"></section>
+
+        <section id="calculo-area"></section>
+
+    </main>
+
+    <script>
+    const botao = document.getElementById("botao");
+    botao.addEventListener("click", function() {window.location.href = "index.html";});</script>
+
+    <script src="cubo.js"></script>
+    <script src="paralelepipedo.js"></script>
+    <script src="cilindro.js"></script>
+    <script src="cone.js"></script>
+    <script src="esfera.js"></script>
+    <script src="prisma.js"></script>
+    <script src="piramide.js"></script>
+    <script src="renderizador3d.js"></script>
+    <script src="planificador2d.js"></script>
+    <script src="sketch.js"></script>
+
+</body>
+</html>

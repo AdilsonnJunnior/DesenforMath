@@ -51,6 +51,7 @@ class Piramide {
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total da pirámide:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>n</strong> = quantidade de lados da base<br>
             • <strong>l</strong> = lado da base<br>
@@ -91,6 +92,7 @@ class Piramide {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>A<sub>base</sub></strong> = área da base da pirâmide<br>
             • <strong>h</strong> = altura perpendicular à base<br><br>

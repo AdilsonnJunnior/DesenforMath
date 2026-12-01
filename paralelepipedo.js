@@ -26,6 +26,7 @@ class Paralelepipedo {
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total do paralelepípedo :</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>c</strong> = comprimento<br>
             • <strong>l</strong> = largura<br>
@@ -43,6 +44,7 @@ class Paralelepipedo {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>c</strong> = comprimento<br>
             • <strong>l</strong> = largura<br>

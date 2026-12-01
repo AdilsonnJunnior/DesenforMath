@@ -1,7 +1,7 @@
+
 let renderizador3D;
 let planificador2D;
 let formaAtual = 'cubo';
-let modoPiramide = 'altura';
 
 const formaSelector = document.getElementById('forma-selector');
 const inputsContainer = document.getElementById('inputs-dinamicos');
@@ -12,7 +12,7 @@ const titulo2D = document.getElementById('titulo-2d');
 
 const configuracaoFormas = {
     cilindro: { inputs: [{ nome: 'raio', label: 'Valor do raio', min: 1, step: 1 }, { nome: 'altura', label: 'Valor da altura', min: 1, step: 1 }] },
-    cone: { inputs: [{ nome: 'raio', label: 'Valor do raio', min: 1, step: 1 }, { nome: 'altura', label: 'Valor da altura', min: 1, step: 1 }, { nome: 'geratriz', label: 'Valor da geratriz', min: 1, step: 1 }] },
+    cone: { inputs: [{ nome: 'raio', label: 'Valor do raio', min: 1, step: 1 }, { nome: 'altura', label: 'Valor da altura', min: 1, step: 1 }] },
     cubo: { inputs: [{ nome: 'lado', label: 'Altura', min: 1, step: 1 }] },
     esfera: { inputs: [{ nome: 'raio', label: 'Valor do raio', min: 1, step: 1 }] },
     paralelepipedo: { inputs: [{ nome: 'comprimento', label: 'Valor do comprimento', min: 1, step: 1 }, { nome: 'largura', label: 'Valor da largura', min: 1, step: 1 }, { nome: 'altura', label: 'Valor da altura', min: 1, step: 1 }] },
@@ -55,50 +55,6 @@ function criarInputs(forma) {
         grupo.appendChild(input);
         inputsContainer.appendChild(grupo);
     });
-
-    if (forma === 'piramide') {
-        criarControlePiramide();
-    }
-}
-
-function criarControlePiramide() {
-    const grupo = document.createElement('div');
-    const label = document.createElement('label');
-    label.textContent = 'Definir por';
-
-    const select = document.createElement('select');
-    select.id = 'piramide-modo';
-
-    const opcaoAltura = document.createElement('option');
-    opcaoAltura.value = 'altura';
-    opcaoAltura.textContent = 'Altura';
-
-    const opcaoApotema = document.createElement('option');
-    opcaoApotema.value = 'apotema';
-    opcaoApotema.textContent = 'Apótema';
-
-    select.appendChild(opcaoAltura);
-    select.appendChild(opcaoApotema);
-    select.value = modoPiramide;
-
-    select.addEventListener('change', () => {
-        modoPiramide = select.value;
-
-        const input = document.getElementById('input-altura');
-        const labelInput = input.previousElementSibling;
-
-        if (modoPiramide === 'altura') {
-            labelInput.textContent = 'Valor da altura';
-        } else {
-            labelInput.textContent = 'Valor do apótema';
-        }
-
-        atualizarTudo();
-    });
-
-    grupo.appendChild(label);
-    grupo.appendChild(select);
-    inputsContainer.appendChild(grupo);
 }
 
 function obterValores() {
@@ -109,19 +65,6 @@ function obterValores() {
         valores[input.name] = Number(input.value);
     });
 
-    if (formaAtual === 'piramide' && modoPiramide === 'apotema') {
-        const apotemaLateral = valores.altura;
-        const apotemaBase = valores.ladoBase / (2 * Math.tan(Math.PI / valores.lados));
-
-        if (apotemaLateral <= apotemaBase) {
-            valores.altura = NaN;
-        } else {
-            valores.altura = Math.sqrt(apotemaLateral ** 2 - apotemaBase ** 2);
-        }
-
-        valores.apotema = apotemaLateral;
-    }
-
     return valores;
 }
 
@@ -130,7 +73,7 @@ function criarForma(forma, valores) {
         case 'cubo': return new Cubo(valores.lado);
         case 'paralelepipedo': return new Paralelepipedo(valores.comprimento, valores.largura, valores.altura);
         case 'cilindro': return new Cilindro(valores.raio, valores.altura);
-        case 'cone': return new Cone(valores.raio, valores.altura, valores.geratriz);
+        case 'cone': return new Cone(valores.raio, valores.altura);
         case 'esfera': return new Esfera(valores.raio);
         case 'prisma': return new Prisma(valores.lados, valores.ladoBase, valores.altura);
         case 'piramide': return new Piramide(valores.lados, valores.ladoBase, valores.altura);
@@ -144,7 +87,9 @@ function atualizarTudo() {
 
     const nomesFormas = { cubo: 'Cubo', paralelepipedo: 'Paralelepípedo', cilindro: 'Cilindro', cone: 'Cone', esfera: 'Esfera', prisma: 'Prisma', piramide: 'Pirâmide' };
     titulo3D.textContent = `${nomesFormas[formaAtual]} 3D`;
-    titulo2D.textContent = `${nomesFormas[formaAtual]} planificado`;
+
+    const sufixo = ['esfera', 'piramide'].includes(formaAtual) ? 'planificada' : 'planificado';
+    titulo2D.textContent = `${nomesFormas[formaAtual]} ${sufixo}`;
 
     const valores = obterValores();
 
@@ -162,7 +107,6 @@ function atualizarTudo() {
 
 formaSelector.addEventListener('change', () => {
     formaAtual = formaSelector.value;
-    modoPiramide = 'altura';
     criarInputs(formaAtual);
     atualizarTudo();
 });
@@ -175,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new p5((p) => {
         p.setup = () => {
             const container = document.getElementById('canvas-3d');
-            renderizador3D = new Renderizador3D(p, container); // A classe cuida de criar o Canvas[cite: 12, 13]
+            renderizador3D = new Renderizador3D(p, container);
         };
 
         p.draw = () => {
@@ -189,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new p5((p) => {
         p.setup = () => {
             const container = document.getElementById('canvas-2d');
-            planificador2D = new Planificador2D(p, container); // A classe cuida de criar o Canvas[cite: 9, 13]
+            planificador2D = new Planificador2D(p, container);
         };
 
         p.draw = () => {

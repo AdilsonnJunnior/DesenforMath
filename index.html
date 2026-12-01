@@ -1,63 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br" class="pagina-inicial">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DesenforMath</title>
+
+
+    <title>DesenforMath-Página Inicial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
 </head>
 <body>
     <header>
-        <h1>DesenforMath</h1>
+        <div id="separacao2"></div>
+        <h2>DesenforMath</h2>
+        <div id="separacao2"></div>
     </header>
-
-    <main class="ds-container">
-        <section id="canvas-3d">
-            <h2 id="titulo-3d"></h2>
-        </section>
-
-        <section id="canvas-2d">
-            <h2 id="titulo-2d"></h2>
-        </section>
-
-        <section class="ds-col-controles">
-            <label for="forma-selector">Escolha a forma:</label>
-            <select id="forma-selector">
-                <option value="cilindro">Cilindro</option>
-                <option value="cone">Cone</option>
-                <option value="cubo">Cubo</option>
-                <option value="esfera">Esfera</option>
-                <option value="paralelepipedo">Paralelepípedo</option>
-                <option value="piramide">Pirâmide</option>
-                <option value="prisma">Prisma</option>
-            </select>
-
-            <div id="inputs-dinamicos"></div>
-
-            <div class="legenda">
-                <p><strong>Legenda?</strong></p>
-                <p><span class="linha-legenda vermelha"></span>Arestas da base</p>
-                <p><span class="linha-legenda azul"></span>Arestas laterais</p>
-                <p><span class="linha-legenda verde"></span>Raio, Geratriz ou Apótema</p>
-                <p><span class="linha-legenda preta"></span>Altura</p>
+    <main >
+<div id="info">
+    <p id="paragrafoInfo">
+        <b>DesenforMath:</b>
+        <br>Interaja com sólidos, teste medidas e entenda a geometria espacial na prática.
+        <br><b>Sobre o Projeto:</b>
+        <br>O projeto integra tecnologia e educação ao conectar a teoria matemática à visualização prática, permitindo manipular sólidos em um ambiente tridimensional, explorar sua planificação em 2D e acompanhar cálculos dinâmicos de área e volume em tempo real.
+        <br><b>Principais Funcionalidades:</b>
+        <br>Com uma interface limpa e focada no aprendizado, o DesenforMath permite rotacionar e examinar sólidos geométricos em 3D de diferentes ângulos, visualizar a estrutura desdobrada de cada figura por meio da planificação 2D e inserir medidas para acompanhar instantaneamente as fórmulas, áreas e volumes calculados de forma dinâmica.
+        <br><b>Tecnologias Utilizadas:</b>
+        <br>Desenvolvido com HTML5, CSS3, JavaScript e a biblioteca p5.js para a renderização e manipulação das visualizações 3D e 2D.
+        <br>O DesenforMath também pode ser utilizado offline (sem internet). Acesse o repositório do DesenforMath no <a href="https://github.com/AdilsonnJunnior/DesenforMath/blob/main/README.md" target="_blank" rel="noopener noreferrer"><b>GitHub</b></a>.
+    </p>
+    <button class="btn" id="botao">Vamos começar?</button>
+</div>
+        <br><br>
+        <section id="secao">
+            <div id="cards">
+                <img src="assets/nossa_foto.jpeg" alt="">
+                <p id="paragrafo">Adilson Júnior <br>Graduando em Sistemas e Mídias Digitais (UFC – Campus do Pici)
+                                        <br> Dandara soares <br>Graduanda em Sistemas e Mídias Digitais (UFC – Campus do Pici)</p>
+            </div>
+            <div id="cards">
+                <img src="assets/Mara.jpeg" alt="">
+                <p id="paragrafo"> <b>Orientadora:</b> <br>Profª Mara Franklin Bonates
+                    <br>Professora Adjunta na UFC
+                    <br>Mestre em Computação Gráfica (UFRJ)
+                    <br>Bacharel em Computação (UECE)</p>
+            </div id="cards">
+            <div id="cards">
+                <img src="assets/prof_matt.png" alt="">
+                    <p id="paragrafo"><b>Cliente:</b><br>Prof.ª Claudiane Galvão <br> Prof.ª Est.de Matemática (PE) 
+                                            <br>Licenciada em Matematica (UFPE-CAA) Especialista em Ensino da Matemática (FAMASUL)</p>
+            </div>
+            <div id="cards">
+                    <p id="paragrafoIA"><b>Declaração de uso de IA</b><br>A equipe utilizou ferramentas de Inteligência Artificial como apoio à organização das ideias, revisão textual e estruturação da apresentação. As informações e análises foram revisadas pelos integrantes da equipe, que são responsáveis pelo conteúdo final do trabalho.
+</p>
             </div>
         </section>
+    </main>  
 
-        <section id="calculo-volume"></section>
-
-        <section id="calculo-area"></section>
-    </main>
-
-    <script src="cubo.js"></script>
-    <script src="paralelepipedo.js"></script>
-    <script src="cilindro.js"></script>
-    <script src="cone.js"></script>
-    <script src="esfera.js"></script>
-    <script src="prisma.js"></script>
-    <script src="piramide.js"></script>
-    <script src="renderizador3d.js"></script>
-    <script src="planificador2d.js"></script>
-    <script src="sketch.js"></script>
+    <script>
+    const botao = document.getElementById("botao");
+    botao.addEventListener("click", function() {window.location.href = "main.html";});</script>
+    
 </body>
 </html>

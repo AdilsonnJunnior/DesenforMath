@@ -17,6 +17,7 @@ class Cilindro {
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total do cilindro:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>r</strong> = raio da base do cilindro<br>
             • <strong>h</strong> = altura do cilindro<br>
@@ -34,6 +35,7 @@ class Cilindro {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>r</strong> = raio da base do cilindro<br>
             • <strong>h</strong> = altura do cilindro<br>

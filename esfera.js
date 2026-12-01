@@ -16,6 +16,7 @@ class Esfera {
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total da esfera:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>r</strong> = raio da esfera<br>
             • <strong>4πr²</strong> = fórmula da área da superfície da esfera<br><br>
@@ -31,6 +32,7 @@ class Esfera {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>r</strong> = raio da esfera<br>
             • <strong>4/3</strong> = constante da fórmula do volume da esfera<br><br>

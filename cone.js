@@ -1,12 +1,8 @@
+
 class Cone {
-    constructor(raio, altura, geratriz) {
+    constructor(raio, altura) {
         this.raio = raio;
         this.altura = altura;
-        this.geratriz = geratriz;
-
-        if (!Number.isFinite(this.geratriz) || this.geratriz <= 0) {
-            this.geratriz = Math.sqrt(this.raio ** 2 + this.altura ** 2);
-        }
     }
 
     calcularGeratriz() {
@@ -18,7 +14,7 @@ class Cone {
     }
 
     calcularAreaLateral() {
-        return Math.PI * this.raio * this.geratriz;
+        return Math.PI * this.raio * this.calcularGeratriz();
     }
 
     calcularArea() {
@@ -31,14 +27,21 @@ class Cone {
 
     gerarPassoAPassoArea() {
         const areaBase = this.calcularAreaBase();
+        const geratriz = this.calcularGeratriz();
         const areaLateral = this.calcularAreaLateral();
         const area = this.calcularArea();
 
         return `
+            <strong>Cálculo da área total do cone:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>r</strong> = raio da base<br>
             • <strong>h</strong> = altura do cone<br>
             • <strong>g</strong> = geratriz<br><br>
+
+            <strong>Cálculo da geratriz:</strong><br>
+            g = √(r² + h²)<br>
+            g = √(${this.raio}² + ${this.altura}²)<br>
+            g = ${geratriz}<br><br>
 
             <strong>Área da base:</strong><br>
             A<sub>base</sub> = π × r²<br>
@@ -59,6 +62,7 @@ class Cone {
         const volume = this.calcularVolume();
 
         return `
+            <strong>Cálculo do volume:</strong><br><br>
             <strong>O que é cada parte?</strong><br>
             • <strong>A<sub>base</sub></strong> = área da base<br>
             • <strong>h</strong> = altura do cone<br><br>
